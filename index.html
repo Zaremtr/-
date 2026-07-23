@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ماموریت نجات سرزمین ریاضی ششم - بازی کامل</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Vazir&display=swap');
+
+        body {
+            font-family: 'Vazir', 'Comic Sans MS', cursive, sans-serif;
+            background: #0a0e1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        #gameContainer {
+            width: 100vw;
+            height: 100vh;
+            max-width: 1200px;
+            max-height: 900px;
+            background: linear-gradient(180deg, #1a2a4a 0%, #2d5f7a 40%, #4a8f9f 70%, #7ab8b0 100%);
+            border-radius: 30px;
+            box-shadow: 0 0 60px rgba(0, 200, 255, 0.3), inset 0 0 80px rgba(255, 215, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 6px solid #f5d78c;
+        }
+
+        /* ===== SCREENS ===== */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: all 0.5s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* ===== START SCREEN ===== */
+        #startScreen {
+            background: radial-gradient(ellipse at center, rgba(26, 42, 74, 0.7) 0%, rgba(10, 14, 26, 0.9) 100%);
+            z-index: 100;
+        }
+
+        .start-title {
+            font-size: 3.5rem;
+            color: #ffd700;
+            text-shadow: 0 0 30px #ff8c00, 0 0 60px #ff4500, 0 0 90px #ff6a00;
+            animation: titleGlow 2s ease-in-out infinite alternate;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00;
+                transform: scale(1);
+            }
+            100% {
+                text-shadow: 0 0 40px #ffd700, 0 0 80px #ff4500, 0 0 120px #ff6a00;
+                transform: scale(1.03);
+            }
+        }
+
+        .start-subtitle {
+            font-size: 1.8rem;
+            color: #a8d8ea;
+            text-shadow: 0 0 20px rgba(0, 150, 255, 0.5);
+            margin-bottom: 30px;
+        }
+
+        .hero-display {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background: rgba(255, 215, 0, 0.15);
+            padding: 20px 40px;
+            border-radius: 80px;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-emoji {
+            font-size: 6rem;
+            animation: heroFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 30px rgba(255, 215, 0, 0.3));
+        }
+
+        @keyframes heroFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+        }
+
+        .hero-info {
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .hero-info .book-glow {
+            display: inline-block;
+            font-size: 3rem;
+            animation: bookPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bookPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 10px #ffd700);
+            }
+            50% {
+                transform: scale(1.2);
+                filter: drop-shadow(0 0 40px #ff6a00);
+            }
+        }
+
+        .regions-preview {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .region-preview-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 18px;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 0.9rem;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .region-preview-item:hover {
+            transform: scale(1.1);
+            background: rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-start-game {
+            padding: 20px 60px;
+            font-size: 2.2rem;
+            background: linear-gradient(145deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 60px;
+            color: #1a2a4a;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b85a00, 0 15px 40px rgba(255, 140, 0, 0.4);
+            transition: all 0.1s ease;
+            font-family: inherit;
+            letter-spacing: 2px;
+            animation: btnPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .btn-start-game:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #b85a00;
+        }
+
+        /* ===== GAME SCREEN ===== */
+        #gameScreen {
+            background: linear-gradient(180deg, #1a2a4a 0%, #2d5f7a 40%, #4a8f9f 70%, #7ab8b0 100%);
+            z-index: 50;
+            padding: 10px;
+            justify-content: flex-start;
+        }
+
+        /* ===== TOP HUD ===== */
+        .hud {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hud-item {
+            color: #fff;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 30px;
+        }
+
+        .hud-item .icon {
+            font-size: 1.8rem;
+        }
+
+        .hud-score {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .btn-back {
+            background: rgba(255, 0, 0, 0.3);
+            border: 2px solid #ff4444;
+            color: #fff;
+            padding: 5px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 0, 0, 0.6);
+        }
+
+        /* ===== MAP / REGIONS ===== */
+        .map-container {
+            width: 100%;
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            padding: 10px;
+            overflow-y: auto;
+            align-content: start;
+        }
+
+        .region-card {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.15), rgba(255, 140, 0, 0.1));
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 20px 15px;
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .region-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 215, 0, 0.05), transparent, rgba(255, 140, 0, 0.05), transparent);
+            animation: rotateBg 10s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .region-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: #ffd700;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .region-card .emoji {
+            font-size: 3.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-card .name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-card .desc {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-card .status {
+            font-size: 0.7rem;
+            padding: 3px 12px;
+            border-radius: 20px;
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .region-card.completed {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.15);
+        }
+
+        .region-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.5);
+        }
+
+        /* ===== CHALLENGE MODAL ===== */
+        #challengeModal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        #challengeModal.active {
+            display: flex;
+        }
+
+        .challenge-box {
+            background: linear-gradient(145deg, #2d4a6a, #1a2a4a);
+            border: 4px solid #ffd700;
+            border-radius: 40px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            color: #fff;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.2);
+            animation: modalIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalIn {
+            0% {
+                transform: scale(0.8) rotate(-5deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .challenge-title {
+            font-size: 2rem;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .challenge-question {
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+
+        .challenge-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .challenge-option {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            font-family: inherit;
+            color: #fff;
+        }
+
+        .challenge-option:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .challenge-option.correct {
+            background: rgba(0, 255, 0, 0.3);
+            border-color: #00ff00;
+            animation: correctFlash 0.5s ease;
+        }
+
+        .challenge-option.wrong {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+            animation: wrongShake 0.5s ease;
+        }
+
+        @keyframes correctFlash {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes wrongShake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        .challenge-feedback {
+            text-align: center;
+            font-size: 1.2rem;
+            padding: 10px;
+            border-radius: 15px;
+            margin: 10px 0;
+        }
+
+        .challenge-feedback.success {
+            color: #00ff88;
+        }
+
+        .challenge-feedback.fail {
+            color: #ff4444;
+        }
+
+        .btn-challenge-close {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: linear-gradient(145deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a2a4a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .btn-challenge-close:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ===== COMPLETION SCREEN ===== */
+        #completionScreen {
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.2), rgba(10, 14, 26, 0.95));
+            z-index: 300;
+        }
+
+        .completion-title {
+            font-size: 4rem;
+            color: #ffd700;
+            text-shadow: 0 0 40px #ff8c00, 0 0 80px #ff4500;
+            animation: titleGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        .completion-stats {
+            color: #fff;
+            font-size: 1.5rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 30px;
+            border: 3px solid #ffd700;
+            margin: 20px 0;
+            min-width: 300px;
+        }
+
+        .btn-replay {
+            padding: 18px 50px;
+            font-size: 1.8rem;
+            background: linear-gradient(145deg, #ffd700, #ff8c00);
+            border: none;
+            border-radius: 50px;
+            color: #1a2a4a;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 10px 0 #b85a00;
+            transition: 0.1s;
+        }
+
+        .btn-replay:active {
+            transform: translateY(8px);
+            box-shadow: 0 2px 0 #b85a00;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        .map-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .map-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .map-container::-webkit-scrollbar-thumb {
+            background: #ffd700;
+            border-radius: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .start-title {
+                font-size: 2.2rem;
+            }
+            .start-subtitle {
+                font-size: 1.2rem;
+            }
+            .hero-display {
+                padding: 15px 20px;
+                gap: 20px;
+            }
+            .hero-emoji {
+                font-size: 4rem;
+            }
+            .btn-start-game {
+                font-size: 1.5rem;
+                padding: 15px 35px;
+            }
+            .challenge-box {
+                padding: 20px;
+            }
+            .challenge-options {
+                grid-template-columns: 1fr;
+            }
+            .map-container {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 10px;
+            }
+            .hud-item {
+                font-size: 0.9rem;
+                padding: 3px 10px;
+            }
+            .completion-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .start-title {
+                font-size: 1.8rem;
+            }
+            .region-card .emoji {
+                font-size: 2.5rem;
+            }
+            .challenge-question {
+                font-size: 1rem;
+            }
+        }
+
+        /* ===== PARTICLES ===== */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: particleFly 3s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes particleFly {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="gameContainer">
+        <!-- ===== START SCREEN ===== -->
+        <div id="startScreen" class="screen active">
+            <div class="start-title">🌟 ماموریت نجات 🌟</div>
+            <div class="start-subtitle">سرزمین ریاضی ششم</div>
+
+            <div class="hero-display">
+                <div class="hero-emoji">🧑‍🎓</div>
+                <div class="hero-info">
+                    <div style="font-size:1.5rem; font-weight:bold;">قهرمان ریاضی</div>
+                    <div>با کوله‌پشتی و 📖 کتاب جادویی</div>
+                    <div class="book-glow">📚 ۶️⃣</div>
+                    <div style="font-size:0.9rem; opacity:0.8;">کنجکاو و شجاع</div>
+                </div>
+                <div style="font-size:3rem;">🎒</div>
+            </div>
+
+            <div class="regions-preview">
+                <span class="region-preview-item">🪨 غار الگوها</span>
+                <span class="region-preview-item">🏰 قلعه رمزها</span>
+                <span class="region-preview-item">🤖 شهر ربات‌ها</span>
+                <span class="region-preview-item">🏗️ برج اعداد</span>
+                <span class="region-preview-item">🏫 مدرسه صف</span>
+            </div>
+
+            <button class="btn-start-game" id="btnStartGame">🚀 شروع ماموریت</button>
+            <div style="color:rgba(255,255,255,0.5); margin-top:15px; font-size:0.8rem;">✨ پنج منطقه، پنج چالش، یک قهرمان ✨</div>
+        </div>
+
+        <!-- ===== GAME SCREEN ===== -->
+        <div id="gameScreen" class="screen">
+            <!-- HUD -->
+            <div class="hud">
+                <div class="hud-item">
+                    <span class="icon">🧑‍🎓</span>
+                    <span>قهرمان</span>
+                </div>
+                <div class="hud-item">
+                    <span class="icon">⭐</span>
+                    <span class="hud-score" id="scoreDisplay">۰</span>
+                    <span>امتیاز</span>
+                </div>
+                <div class="hud-item">
+                    <span class="icon">🏆</span>
+                    <span id="progressDisplay">۰ / ۵</span>
+                </div>
+                <button class="btn-back" id="btnBackToStart">🏠 خروج</button>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container" id="mapContainer"></div>
+        </div>
+
+        <!-- ===== CHALLENGE MODAL ===== -->
+        <div id="challengeModal">
+            <div class="challenge-box" id="challengeBox">
+                <div class="challenge-title" id="challengeTitle">🌟 چالش</div>
+                <div class="challenge-question" id="challengeQuestion">سوال</div>
+                <div class="challenge-options" id="challengeOptions"></div>
+                <div class="challenge-feedback" id="challengeFeedback"></div>
+                <button class="btn-challenge-close" id="btnChallengeClose">ادامه ماجراجویی</button>
+            </div>
+        </div>
+
+        <!-- ===== COMPLETION SCREEN ===== -->
+        <div id="completionScreen" class="screen">
+            <div class="completion-title">🎉 تبریک! 🎉</div>
+            <div style="font-size:6rem; margin:10px 0;">🏆</div>
+            <div class="completion-stats">
+                <div style="font-size:2rem; color:#ffd700;">سرزمین ریاضی نجات یافت!</div>
+                <div style="margin-top:15px;">امتیاز نهایی: <span id="finalScore" style="color:#ffd700; font-size:2.5rem;">۰</span></div>
+                <div style="font-size:1rem; opacity:0.7; margin-top:10px;">✨ تو یک قهرمان واقعی هستی ✨</div>
+            </div>
+            <button class="btn-replay" id="btnReplay">🔄 بازی دوباره</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  GAME DATA
+        // ============================================================
+        const REGIONS = [{
+            id: 0,
+            name: 'غار الگوها',
+            emoji: '🪨',
+            desc: 'سنگ‌های عددی',
+            completed: false,
+            locked: false,
+            challenge: {
+                question: '🔍 الگوی عددی را پیدا کن: ۲، ۶، ۱۲، ۲۰، ?',
+                options: ['۲۸', '۳۰', '۳۲', '۳۴'],
+                correct: 0,
+                explanation: 'افزایش: ۴، ۶، ۸، ۱۰ ← ۲۰+۱۰=۳۰'
+            }
+        }, {
+            id: 1,
+            name: 'قلعه رمزها',
+            emoji: '🏰',
+            desc: 'قفل‌های عددی',
+            completed: false,
+            locked: false,
+            challenge: {
+                question: '🔐 کدام عدد بخش‌پذیر بر ۳ است؟',
+                options: ['۱۲۴', '۲۵۶', '۳۴۵', '۴۷۸'],
+                correct: 2,
+                explanation: '۳+۴+۵=۱۲ ← بخش‌پذیر بر ۳'
+            }
+        }, {
+            id: 2,
+            name: 'شهر ربات‌ها',
+            emoji: '🤖',
+            desc: 'زوج و فرد',
+            completed: false,
+            locked: false,
+            challenge: {
+                question: '🤖 جمع کوچک‌ترین عدد زوج و بزرگ‌ترین عدد فرد یک‌رقمی چند است؟',
+                options: ['۹', '۱۰', '۱۱', '۱۲'],
+                correct: 2,
+                explanation: 'کوچک‌ترین زوج=۲، بزرگ‌ترین فرد یک‌رقمی=۹ ← ۲+۹=۱۱'
+            }
+        }, {
+            id: 3,
+            name: 'برج اعداد',
+            emoji: '🏗️',
+            desc: 'مثبت و منفی',
+            completed: false,
+            locked: false,
+            challenge: {
+                question: '🏗️ حاصل (−۴) + (+۷) − (−۲) برابر است با:',
+                options: ['۵', '۹', '۱۱', '۱۳'],
+                correct: 0,
+                explanation: '−۴+۷+۲=۵'
+            }
+        }, {
+            id: 4,
+            name: 'مدرسه صف',
+            emoji: '🏫',
+            desc: 'صف جادویی',
+            completed: false,
+            locked: false,
+            challenge: {
+                question: '🏫 در یک صف، نفر پنجم از چپ و نفر هفتم از راست، وسط صف است. چند نفر در صف هستند؟',
+                options: ['۹', '۱۰', '۱۱', '۱۲'],
+                correct: 2,
+                explanation: '۵+۷−۱=۱۱ نفر'
+            }
+        }];
+
+        // ============================================================
+        //  GAME STATE
+        // ============================================================
+        let gameState = {
+            score: 0,
+            currentRegion: 0,
+            completedRegions: 0,
+            totalRegions: REGIONS.length,
+            isChallengeActive: false,
+            particles: []
+        };
+
+        // ============================================================
+        //  DOM REFS
+        // ============================================================
+        const startScreen = document.getElementById('startScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const completionScreen = document.getElementById('completionScreen');
+        const challengeModal = document.getElementById('challengeModal');
+        const mapContainer = document.getElementById('mapContainer');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const progressDisplay = document.getElementById('progressDisplay');
+        const finalScore = document.getElementById('finalScore');
+        const challengeTitle = document.getElementById('challengeTitle');
+        const challengeQuestion = document.getElementById('challengeQuestion');
+        const challengeOptions = document.getElementById('challengeOptions');
+        const challengeFeedback = document.getElementById('challengeFeedback');
+
+        // ============================================================
+        //  SOUND SYSTEM (simple Web Audio)
+        // ============================================================
+        class SoundSystem {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+                try {
+                    this.ctx = new(window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    this.enabled = false;
+                }
+            }
+
+            playTone(freq, duration, type = 'sine', volume = 0.3) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) { /* ignore */ }
+            }
+
+            correct() {
+                this.playTone(523, 0.15);
+                setTimeout(() => this.playTone(659, 0.15), 150);
+                setTimeout(() => this.playTone(784, 0.25), 300);
+            }
+
+            wrong() {
+                this.playTone(330, 0.3, 'sawtooth', 0.2);
+                setTimeout(() => this.playTone(277, 0.4, 'sawtooth', 0.2), 200);
+            }
+
+            click() {
+                this.playTone(880, 0.08, 'sine', 0.15);
+            }
+
+            complete() {
+                [523, 587, 659, 784, 880, 784, 880].forEach((f, i) => {
+                    setTimeout(() => this.playTone(f, 0.2, 'sine', 0.25), i * 120);
+                });
+            }
+        }
+
+        const sound = new SoundSystem();
+
+        // ============================================================
+        //  PARTICLE SYSTEM
+        // ============================================================
+        function createParticles(x, y, emojis, count = 15) {
+            const container = document.getElementById('gameContainer');
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 100 + Math.random() * 200;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * dist - 100 + 'px');
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 3000);
+            }
+        }
+
+        // ============================================================
+        //  RENDER MAP
+        // ============================================================
+        function renderMap() {
+            mapContainer.innerHTML = '';
+            REGIONS.forEach((region, index) => {
+                const card = document.createElement('div');
+                card.className = 'region-card';
+                if (region.completed) card.classList.add('completed');
+                if (region.locked) card.classList.add('locked');
+
+                card.innerHTML = `
+                    <div class="emoji">${region.emoji}</div>
+                    <div class="name">${region.name}</div>
+                    <div class="desc">${region.desc}</div>
+                    <div class="status">${region.completed ? '✅ انجام شد' : region.locked ? '🔒 قفل' : '⚡ آماده'}</div>
+                `;
+
+                if (!region.locked && !region.completed) {
+                    card.addEventListener('click', () => openChallenge(index));
+                } else if (region.completed) {
+                    card.style.cursor = 'default';
+                }
+
+                mapContainer.appendChild(card);
+            });
+            updateHUD();
+        }
+
+        // ============================================================
+        //  UPDATE HUD
+        // ============================================================
+        function updateHUD() {
+            const completed = REGIONS.filter(r => r.completed).length;
+            scoreDisplay.textContent = gameState.score;
+            progressDisplay.textContent = `${completed} / ${gameState.totalRegions}`;
+            if (completed === gameState.totalRegions) {
+                setTimeout(showCompletion, 500);
+            }
+        }
+
+        // ============================================================
+        //  OPEN CHALLENGE
+        // ============================================================
+        function openChallenge(index) {
+            if (gameState.isChallengeActive) return;
+            const region = REGIONS[index];
+            if (region.completed || region.locked) return;
+
+            gameState.isChallengeActive = true;
+            gameState.currentRegion = index;
+
+            const challenge = region.challenge;
+            challengeTitle.textContent = `🌟 ${region.emoji} ${region.name}`;
+            challengeQuestion.textContent = challenge.question;
+
+            challengeOptions.innerHTML = '';
+            challenge.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'challenge-option';
+                btn.textContent = opt;
+                btn.dataset.index = idx;
+                btn.addEventListener('click', () => handleAnswer(idx, btn));
+                challengeOptions.appendChild(btn);
+            });
+
+            challengeFeedback.textContent = '';
+            challengeFeedback.className = 'challenge-feedback';
+            document.getElementById('btnChallengeClose').style.display = 'none';
+
+            challengeModal.classList.add('active');
+            sound.click();
+        }
+
+        // ============================================================
+        //  HANDLE ANSWER
+        // ============================================================
+        function handleAnswer(selected, btnElement) {
+            const region = REGIONS[gameState.currentRegion];
+            const challenge = region.challenge;
+            const allOptions = document.querySelectorAll('.challenge-option');
+            allOptions.forEach(b => b.style.pointerEvents = 'none');
+
+            const isCorrect = selected === challenge.correct;
+            const feedback = document.getElementById('challengeFeedback');
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                feedback.textContent = '✅ درست! ' + challenge.explanation;
+                feedback.className = 'challenge-feedback success';
+                region.completed = true;
+                gameState.score += 100;
+                gameState.completedRegions++;
+                sound.correct();
+
+                // Particles
+                const rect = btnElement.getBoundingClientRect();
+                const containerRect = document.getElementById('gameContainer').getBoundingClientRect();
+                createParticles(
+                    rect.left - containerRect.left + rect.width / 2,
+                    rect.top - containerRect.top + rect.height / 2,
+                    ['⭐', '🌟', '✨', '🎉', '💫'],
+                    20
+                );
+
+                updateHUD();
+                renderMap();
+
+                document.getElementById('btnChallengeClose').style.display = 'block';
+                document.getElementById('btnChallengeClose').textContent = '🎉 عالی! ادامه بده';
+
+            } else {
+                btnElement.classList.add('wrong');
+                feedback.textContent = '❌ نه! ' + challenge.explanation;
+                feedback.className = 'challenge-feedback fail';
+                gameState.score = Math.max(0, gameState.score - 10);
+                sound.wrong();
+                updateHUD();
+
+                setTimeout(() => {
+                    allOptions.forEach(b => {
+                        b.style.pointerEvents = 'auto';
+                        b.classList.remove('wrong');
+                    });
+                    feedback.textContent = '';
+                    feedback.className = 'challenge-feedback';
+                    document.getElementById('btnChallengeClose').style.display = 'block';
+                    document.getElementById('btnChallengeClose').textContent = '🔄 تلاش دوباره';
+                }, 800);
+
+                // Show correct answer after delay
+                setTimeout(() => {
+                    allOptions.forEach((b, idx) => {
+                        if (idx === challenge.correct) {
+                            b.classList.add('correct');
+                        }
+                    });
+                }, 400);
+            }
+
+            // Update progress
+            const completed = REGIONS.filter(r => r.completed).length;
+            if (completed === gameState.totalRegions) {
+                setTimeout(() => {
+                    challengeModal.classList.remove('active');
+                    gameState.isChallengeActive = false;
+                    sound.complete();
+                    setTimeout(showCompletion, 300);
+                }, 1000);
+            }
+        }
+
+        // ============================================================
+        //  CHALLENGE CLOSE
+        // ============================================================
+        document.getElementById('btnChallengeClose').addEventListener('click', () => {
+            challengeModal.classList.remove('active');
+            gameState.isChallengeActive = false;
+            sound.click();
+            // Reset options
+            document.querySelectorAll('.challenge-option').forEach(b => {
+                b.style.pointerEvents = 'auto';
+                b.classList.remove('correct', 'wrong');
+            });
+            document.getElementById('challengeFeedback').textContent = '';
+            document.getElementById('challengeFeedback').className = 'challenge-feedback';
+        });
+
+        // ============================================================
+        //  SHOW COMPLETION
+        // ============================================================
+        function showCompletion() {
+            gameScreen.classList.remove('active');
+            completionScreen.classList.add('active');
+            finalScore.textContent = gameState.score;
+            sound.complete();
+            // Big celebration particles
+            const rect = document.getElementById('gameContainer').getBoundingClientRect();
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createParticles(
+                        Math.random() * rect.width,
+                        Math.random() * rect.height,
+                        ['🎉', '🎊', '⭐', '🌟', '✨', '🏆', '💫', '🎈'],
+                        25
+                    );
+                }, i * 300);
+            }
+        }
+
+        // ============================================================
+        //  START GAME
+        // ============================================================
+        function startGame() {
+            // Reset state
+            gameState.score = 0;
+            gameState.completedRegions = 0;
+            gameState.isChallengeActive = false;
+            REGIONS.forEach(r => {
+                r.completed = false;
+                r.locked = false;
+            });
+
+            startScreen.classList.remove('active');
+            gameScreen.classList.add('active');
+            completionScreen.classList.remove('active');
+            challengeModal.classList.remove('active');
+
+            renderMap();
+            updateHUD();
+            sound.click();
+        }
+
+        // ============================================================
+        //  BACK TO START
+        // ============================================================
+        function backToStart() {
+            if (gameState.isChallengeActive) {
+                challengeModal.classList.remove('active');
+                gameState.isChallengeActive = false;
+            }
+            gameScreen.classList.remove('active');
+            completionScreen.classList.remove('active');
+            startScreen.classList.add('active');
+            sound.click();
+        }
+
+        // ============================================================
+        //  EVENT LISTENERS
+        // ============================================================
+        document.getElementById('btnStartGame').addEventListener('click', startGame);
+        document.getElementById('btnBackToStart').addEventListener('click', backToStart);
+        document.getElementById('btnReplay').addEventListener('click', () => {
+            completionScreen.classList.remove('active');
+            startGame();
+        });
+
+        // ============================================================
+        //  KEYBOARD SHORTCUTS
+        // ============================================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && startScreen.classList.contains('active')) {
+                startGame();
+            }
+            if (e.key === 'Escape' && gameScreen.classList.contains('active')) {
+                backToStart();
+            }
+            if (e.key === 'Escape' && challengeModal.classList.contains('active')) {
+                document.getElementById('btnChallengeClose').click();
+            }
+            if (e.key === 'r' && completionScreen.classList.contains('active')) {
+                document.getElementById('btnReplay').click();
+            }
+        });
+
+        // ============================================================
+        //  INIT - show start screen
+        // ============================================================
+        startScreen.classList.add('active');
+        gameScreen.classList.remove('active');
+        completionScreen.classList.remove('active');
+        challengeModal.classList.remove('active');
+
+        // ============================================================
+        //  BACKGROUND ANIMATIONS (floating symbols)
+        // ============================================================
+        (function createBackgroundSymbols() {
+            const container = document.getElementById('gameContainer');
+            const symbols = ['+', '−', '×', '÷', '√', 'π', '∞', '∑', '△', '□', '◯', '★'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.cssText = `
+                    position: absolute;
+                    font-size: ${1 + Math.random() * 2}rem;
+                    color: rgba(255,215,0,${0.03 + Math.random() * 0.07});
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    pointer-events: none;
+                    animation: floatSymbol ${10 + Math.random() * 20}s linear infinite;
+                    z-index: 0;
+                    transform: rotate(${Math.random() * 360}deg);
+                `;
+                container.appendChild(el);
+
+                // Add keyframes dynamically
+                if (!document.getElementById('floatSymbolStyle')) {
+                    const style = document.createElement('style');
+                    style.id = 'floatSymbolStyle';
+                    style.textContent = `
+                        @keyframes floatSymbol {
+                            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+                            25% { transform: translate(${50 - Math.random() * 100}px, ${50 - Math.random() * 100}px) rotate(90deg); opacity: 0.3; }
+                            50% { transform: translate(${50 - Math.random() * 100}px, ${50 - Math.random() * 100}px) rotate(180deg); opacity: 0.1; }
+                            75% { transform: translate(${50 - Math.random() * 100}px, ${50 - Math.random() * 100}px) rotate(270deg); opacity: 0.3; }
+                            100% { transform: translate(0, 0) rotate(360deg); opacity: 0.1; }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            }
+        })();
+
+        console.log('🎮 بازی "ماموریت نجات سرزمین ریاضی ششم" بارگذاری شد!');
+        console.log(`📚 ${REGIONS.length} منطقه مختلف با چالش‌های ریاضی`);
+        console.log('⭐ برای شروع دکمه "شروع ماموریت" را بزن!');
+    </script>
+
+</body>
+</html>
